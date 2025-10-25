@@ -1,0 +1,47 @@
+void preobr_digit_letter(){
+    char text []{'4','A','B','5','C','4','D','\0'};
+      for(size_t i{}; i < (sizeof(text)/sizeof (text[i])); ++i) {
+        if(std::isdigit(text[i])&&std::isalpha(text[i+1])) {
+            int x=(text[i]);//TODO выводит очень много тех букв, которые после цифр
+            int y=0;
+         do{
+          std::cout<<text[i+1]<<' ';
+          }while(++y<x);//пробовал без y, while(--x>0), то же самое
+          } else {std::cout<<text[i]<<' ';
+        }
+      }
+    }
+
+void preobr_digit_letter1(){
+    char text []{'4','A','B','5','C','4','D','\0'};
+      for(size_t i{}; i < (sizeof(text)/sizeof (text[i])); ++i) {
+        if(std::isdigit(text[i])&&std::isalpha(text[i+1])) {
+            int y=0;
+            int x=std::isdigit(text[i]);//выводит меньше букв, чем надо
+          do{
+          std::cout<<text[i+1]<<' ';
+          }while(y++<x);//пробовал без y, while(--x>0), то же самое
+          } else {std::cout<<text[i]<<' ';
+        }
+      }
+    }
+
+void preobr_digit_letter2(){
+    setlocale(LC_ALL, "rus");
+    char text []{'4','A','B','5','C','4','D','\0'};
+      for(size_t i{}; i < (sizeof(text)/sizeof (text[i])); ++i) {
+        if(std::isdigit(text[i])&&std::isalpha(text[i+1])) {
+            std::string message (text[i], text[i+1]);
+            std::cout << message << ' ';
+          } else {std::cout<<text[i]<<' ';
+        }//рассчитывал, что будет выводиться столько символов,
+      }//какая цифра перед символом, но
+    }//выводится слишком много символов
+
+int main() {
+  preobr_digit_letter();
+  preobr_digit_letter1();
+  preobr_digit_letter2();
+
+return 0;
+}
